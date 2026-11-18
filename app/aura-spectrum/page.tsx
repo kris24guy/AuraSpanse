@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { getZodiacSign, zodiacMap } from '../lib/zodiacMap'
 import { generateOriginSpectrum, type OriginSpectrumResult } from '../lib/originSpectrumEngine'
 import { getBirthstoneResonance } from '../lib/birthstoneResonance'
+import { getHue2RevealSequence } from '../lib/birthstoneColorMechanism'
 import { AURA_SPECTRUM_CYCLONE_POINTS as emotionGlossaryPoints } from '../lib/auraSpectrumCycloneData'
 import AuraSky from '../components/AuraSky'
 
@@ -79,6 +80,7 @@ export default function AuraSpectrumPage() {
   const [isSubscribed, setIsSubscribed] = useState(false)
   const [unlockedBlend, setUnlockedBlend] = useState<{ hex: string; name: string } | null>(null)
   const [hue2Revealed, setHue2Revealed] = useState(false)
+  const [hue2RevealCount, setHue2RevealCount] = useState(0)
   const [isAligning, setIsAligning] = useState(false)
   const [alignmentStep, setAlignmentStep] = useState(0)
   const [zodiacRevealCount, setZodiacRevealCount] = useState(0)
@@ -108,6 +110,14 @@ export default function AuraSpectrumPage() {
   const hue1Definition = result
     ? emotionGlossaryPoints.find((point) => point.name === result.zodiacHue1.name)?.definition
     : undefined
+  const hue2Sources = result ? getHue2RevealSequence(
+    result.birthstone,
+    hue1Sources.map((source) => ({
+      label: source.title,
+      hex: source.hex,
+      position: Math.max(0, emotionGlossaryPoints.findIndex((point) => point.name === source.name)),
+    })),
+  ) : []
 
   useEffect(() => {
     try {
@@ -129,12 +139,14 @@ export default function AuraSpectrumPage() {
       setAlignmentStep(0)
       setIsAligning(true)
       setHue2Revealed(false)
+      setHue2RevealCount(0)
       setZodiacRevealCount(0)
       setError('')
     } catch (cause) {
       setResult(null)
       setIsAligning(false)
       setHue2Revealed(false)
+      setHue2RevealCount(0)
       setZodiacRevealCount(0)
       setError(cause instanceof Error ? cause.message : 'Aura-Spectrum could not process this birthdate.')
     }
@@ -184,6 +196,7 @@ export default function AuraSpectrumPage() {
         setIsSubscribed(true)
         setZodiacRevealCount(4)
         setHue2Revealed(true)
+        setHue2RevealCount(5)
         setSubscriptionMessage('Your previous subscription has been verified. The four-color Hue 1 and final blend are restored.')
       })
       .catch(() => {
@@ -197,7 +210,7 @@ export default function AuraSpectrumPage() {
 
   async function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!result || zodiacRevealCount !== 4 || !hue2Revealed || !email.trim()) return
+    if (!result || zodiacRevealCount !== 4 || !hue2Revealed || hue2RevealCount !== 5 || !email.trim()) return
     if (!consent) {
       setSubscriptionError('Confirm that you want to receive AuraSpanse email updates to continue.')
       return
@@ -225,6 +238,7 @@ export default function AuraSpectrumPage() {
       setIsSubscribed(true)
       setZodiacRevealCount(4)
       setHue2Revealed(true)
+      setHue2RevealCount(5)
       setSubscriptionMessage(
         data.emailSent
           ? 'Subscription confirmed. Your personalized five-color reading, four-color Hue 1, and this snapshot were emailed.'
@@ -312,9 +326,9 @@ export default function AuraSpectrumPage() {
                     <p style={{ ...muted, fontSize: '0.88rem' }}>{result.zodiacHue1.hex.toUpperCase()} · equal 25% blend of the three zodiac colors and the time-weighted fourth color.</p>
                     {hue1Definition && <p style={{ ...muted, marginBottom: 0 }}>{hue1Definition}</p>}
                     {!hue2Revealed && (
-                      <button type="button" onClick={() => setHue2Revealed(true)} style={primaryButton}>
-                        Reveal birthstone Hue 2
-                      </button>
+                        <button type="button" onClick={() => { setHue2Revealed(true); setHue2RevealCount(1) }} style={primaryButton}>
+                          Reveal birthstone Hue 2
+                        </button>
                     )}
                   </div>
                 )}
@@ -324,8 +338,29 @@ export default function AuraSpectrumPage() {
             {hue2Revealed && (
               <>
                 <section id="birthstone-hue-two" style={{ ...panel, borderColor: `${result.birthstone.hex}88` }}>
-                  <p style={eyebrow}>PRIMARY HUE 2 · BIRTHSTONE</p>
-                  <h2 style={{ fontFamily: 'Georgia, serif', fontWeight: 400, margin: '12px 0' }}>Your literal stone color</h2>
+                  <p style={eyebrow}>PRIMARY HUE 2 · BIRTHSTONE · {result.birthstone.name.toUpperCase()} · {hue2RevealCount} OF 5 REVEALED</p>
+                  <h2 style={{ fontFamily: 'Georgia, serif', fontWeight: 400, margin: '12px 0' }}>Four gemstone colors, then their blend</h2>
+                  <p style={muted}>The 144-color bank contains twelve named color traits for each birthstone. This Hue 2 sequence is filtered to {result.birthstone.name} only; its four stages mirror Hue 1’s positive, neutral, shadow, and time-weighted order.</p>
+                  <div style={{ display: 'grid', gap: '12px', marginTop: '18px' }}>
+                    {hue2Sources.slice(0, hue2RevealCount).map((source, index) => (
+                      <div key={source.name} style={{ display: 'grid', gridTemplateColumns: 'minmax(74px, 0.35fr) minmax(0, 1fr)', gap: '14px', alignItems: 'center', padding: '14px', border: `1px solid ${source.hex}66`, borderRadius: '14px', background: `${source.hex}13` }}>
+                        <div style={{ minHeight: '66px', borderRadius: '9px', background: source.hex, boxShadow: `0 0 22px ${source.hex}35` }} role="img" aria-label={`${source.name} color ${source.hex}`} />
+                        <div>
+                          <p style={{ ...eyebrow, letterSpacing: '0.12em' }}>HUE 2 · {index < 4 ? `COLOR ${index + 1} OF 4 · ` : ''}{source.label}</p>
+                          <strong style={{ color: source.hex, fontSize: '1.08rem' }}>{source.name}</strong>
+                          <p style={{ ...muted, fontSize: '0.82rem', margin: '4px 0 0' }}>{source.hex}</p>
+                          <p style={{ ...muted, fontSize: '0.88rem', margin: '6px 0 0' }}>{source.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {hue2RevealCount < 5 ? (
+                    <button type="button" onClick={() => setHue2RevealCount((count) => Math.min(count + 1, 5))} style={primaryButton}>
+                      {hue2RevealCount < 4 ? `Reveal ${hue1Sources[hue2RevealCount]?.title.toLowerCase() || 'next color'}` : 'Reveal gemstone-derived fifth blend'}
+                    </button>
+                  ) : (
+                    <p style={{ ...muted, fontSize: '0.88rem', marginTop: '18px' }}>The fifth Hue 2 result is the equal-weight RGB blend of its four revealed {result.birthstone.name} colors.</p>
+                  )}
                   <div style={{ display: 'grid', gridTemplateColumns: 'minmax(125px, 0.7fr) minmax(210px, 1.5fr)', gap: '20px', alignItems: 'stretch', marginTop: '18px' }}>
                     <div style={{ borderRadius: '18px', background: result.birthstone.hex, minHeight: '150px', boxShadow: `0 0 38px ${result.birthstone.hex}35`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '16px', boxSizing: 'border-box', color: ['#EAF5FF','#F6F0E5','#C9D8D6','#E3A341','#A5C639'].includes(result.birthstone.hex) ? '#15151a' : '#ffffff' }}>
                       <p style={{ fontSize: '0.65rem', letterSpacing: '0.16em', margin: 0 }}>NATURAL STONE SWATCH</p>
@@ -340,7 +375,7 @@ export default function AuraSpectrumPage() {
                   </div>
                 </section>
 
-                <section style={{ ...panel, borderColor: isSubscribed ? `${unlockedBlend?.hex || result.zodiacHue1.hex}88` : 'rgba(201,224,216,0.36)' }} aria-live="polite">
+                {hue2RevealCount === 5 && <section style={{ ...panel, borderColor: isSubscribed ? `${unlockedBlend?.hex || result.zodiacHue1.hex}88` : 'rgba(201,224,216,0.36)' }} aria-live="polite">
                   {!isSubscribed ? (
                     <>
                       <p style={eyebrow}>THE PERSONAL TWO-PRIMARY BLEND</p>
@@ -385,7 +420,7 @@ export default function AuraSpectrumPage() {
                     </>
                   ) : (
                     <>
-                      <p style={eyebrow}>SUBSCRIPTION CONFIRMED · FINAL BLEND</p>
+                      <p style={eyebrow}>FIFTH REVEAL · GEMSTONE-DERIVED FINAL BLEND</p>
                       <h2 style={{ fontFamily: 'Georgia, serif', fontWeight: 400, fontSize: 'clamp(1.7rem, 5vw, 2.4rem)', margin: '12px 0' }}>Your two primaries, combined</h2>
                       {subscriptionMessage && <p style={{ ...muted, color: '#c9e0d8' }}>{subscriptionMessage}</p>}
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))', gap: '12px', marginTop: '20px' }}>
@@ -407,7 +442,7 @@ export default function AuraSpectrumPage() {
                       <p style={{ ...muted, marginBottom: 0 }}>The final color is the equal-weight RGB blend of Hue 1 and Hue 2. Hue 1 is already the blend of its four revealed source colors.</p>
                     </>
                   )}
-                </section>
+                </section>}
               </>
             )}
           </>

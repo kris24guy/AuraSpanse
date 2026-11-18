@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080d">
+  <title>AuraSpanse — Birthstone Cyclone in the Glass Can</title>
+  <style>
+    :root { color-scheme: dark; --bg: #08080d; --fg: #f4efe6; --muted: #aaa4b3; --line: rgba(244,239,230,.14); }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body { margin: 0; min-height: 100vh; color: var(--fg); background: radial-gradient(ellipse at 48% 0%, #201c2a 0, var(--bg) 54%); font: 15px/1.6 Inter, ui-sans-serif, system-ui, sans-serif; }
+    main { width: min(1120px, calc(100% - 36px)); margin: 0 auto; padding: 26px 0 54px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 0 0 18px; }
+    .brand { color: var(--fg); text-decoration: none; font: 500 13px/1.2 ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; }
+    .return { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(244,239,230,.24); border-radius: 999px; padding: 9px 14px; color: var(--fg); text-decoration: none; background: rgba(255,255,255,.055); font-size: 13px; }
+    .return:hover { background: rgba(255,255,255,.12); }
+    header { padding: 36px 0 26px; text-align: center; }
+    .eyebrow { margin: 0 0 10px; color: #c9bdde; font: 11px/1.4 ui-monospace, monospace; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 0; font: 400 clamp(2.2rem, 6vw, 4.2rem)/1.05 Georgia, serif; letter-spacing: -.035em; }
+    .lede { max-width: 740px; margin: 16px auto 0; color: var(--muted); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr); gap: 18px; align-items: stretch; }
+    .stage, .copy { border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(150deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); box-shadow: 0 24px 80px rgba(0,0,0,.28); overflow: hidden; }
+    .stage { min-height: 560px; display: grid; place-items: center; padding: 18px; position: relative; }
+    .stage::before { content: ""; position: absolute; width: 60%; height: 40%; left: 20%; top: 26%; border-radius: 50%; background: rgba(235,228,255,.055); filter: blur(45px); pointer-events: none; }
+    svg { width: 100%; max-width: 620px; height: auto; position: relative; overflow: visible; }
+    .glass-wall { fill: url(#glass); stroke: rgba(250,248,255,.54); stroke-width: 2; }
+    .glass-shine { fill: none; stroke: rgba(255,255,255,.68); stroke-width: 4; stroke-linecap: round; opacity: .62; }
+    .rim { fill: rgba(237,235,247,.075); stroke: rgba(255,255,255,.68); stroke-width: 2; }
+    .rim-inner { fill: rgba(5,5,9,.72); stroke: rgba(255,255,255,.3); stroke-width: 1.5; }
+    .funnel-edge { fill: none; stroke: rgba(250,248,255,.78); stroke-width: 2; }
+    .copy { padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; justify-content: center; }
+    .copy h2 { margin: 0 0 14px; font: 400 1.8rem/1.15 Georgia, serif; }
+    .copy p { color: var(--muted); }
+    .specs { display: grid; gap: 10px; margin: 18px 0 20px; }
+    .spec { padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.17); }
+    .spec strong { display: block; font: 10px/1.4 ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: #d3c7e8; }
+    .spec span { display: block; margin-top: 5px; color: var(--fg); }
+    .stone-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px; margin: 0 0 24px; }
+    .stone-key { display: flex; align-items: center; gap: 8px; color: #ddd8e5; font-size: 11px; min-width: 0; }
+    .stone-key i { width: 10px; height: 10px; flex: none; border: 1px solid rgba(255,255,255,.42); border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+    .copy .return { align-self: flex-start; background: #f4efe6; color: #101018; border-color: transparent; font-weight: 700; }
+    .note { margin: 18px 0 0; color: #8f8998; font-size: 12px; text-align: center; }
+    @media (max-width: 760px) { main { width: min(100% - 24px, 600px); padding-top: 16px; } .layout { grid-template-columns: 1fr; } .stage { min-height: 0; padding: 8px; } .stage svg { max-height: 76vh; } header { padding: 28px 0 20px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="nav" aria-label="Visualization navigation">
+      <a class="brand" href="/aura-spectrum">AuraSpanse · Aura-Spectrum</a>
+      <a class="return" href="/aura-spectrum-cyclone.html">← Return to the Emotion Cyclone</a>
+    </nav>
+    <header>
+      <p class="eyebrow">BIRTHSTONE CYCLONE · GLASS CAN · 374-POINT OUTER SPECTRUM</p>
+      <h1>White to Obsidian</h1>
+      <p class="lede">The twelve canonical birthstone colors form the inner cyclone. Around it, a transparent glass can contains the full 374-point spectrum, tapering from luminous white to deep obsidian.</p>
+    </header>
+    <section class="layout" aria-label="Birthstone cyclone within the 374-point glass-can spectrum">
+      <div class="stage">
+        <svg viewBox="0 0 680 650" role="img" aria-labelledby="canTitle canDesc">
+          <title id="canTitle">Birthstone-colored cyclone surrounded by a 374-point white-to-obsidian spectrum inside a glass can</title>
+          <desc id="canDesc">A transparent cylinder surrounds a tapered outer funnel of 374 points. Twelve canonical birthstone colors spiral together as the central cyclone.</desc>
+          <defs>
+            <linearGradient id="glass" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".12" />
+              <stop offset=".08" stop-color="#fff" stop-opacity=".035" />
+              <stop offset=".5" stop-color="#c9c0dd" stop-opacity=".012" />
+              <stop offset=".92" stop-color="#fff" stop-opacity=".055" />
+              <stop offset="1" stop-color="#fff" stop-opacity=".14" />
+            </linearGradient>
+            <linearGradient id="funnelFill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".28" />
+              <stop offset=".36" stop-color="#a9a3b3" stop-opacity=".16" />
+              <stop offset=".72" stop-color="#393640" stop-opacity=".30" />
+              <stop offset="1" stop-color="#050507" stop-opacity=".9" />
+            </linearGradient>
+            <linearGradient id="pointColor" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff" />
+              <stop offset=".32" stop-color="#e7e3ec" />
+              <stop offset=".66" stop-color="#77727f" />
+              <stop offset="1" stop-color="#050507" />
+            </linearGradient>
+            <radialGradient id="insideGlow" cx="50%" cy="2%" r="80%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".28" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="cycloneGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".34" />
+              <stop offset=".42" stop-color="#d9c9ff" stop-opacity=".10" />
+              <stop offset="1" stop-color="#08080d" stop-opacity="0" />
+            </radialGradient>
+            <clipPath id="funnelClip">
+              <path d="M188 157 C238 184 286 198 340 198 C394 198 442 184 492 157 L353 456 Q340 478 327 456 Z" />
+            </clipPath>
+            <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <ellipse cx="340" cy="572" rx="186" ry="38" fill="#000" opacity=".42" />
+          <path class="glass-wall" d="M155 105 Q155 75 185 75 H495 Q525 75 525 105 V526 Q525 564 487 564 H193 Q155 564 155 526 Z" />
+          <ellipse class="rim" cx="340" cy="105" rx="185" ry="39" />
+          <ellipse class="rim-inner" cx="340" cy="105" rx="158" ry="26" />
+          <path d="M182 150 C236 178 286 194 340 194 C394 194 444 178 498 150 L352 454 Q340 473 328 454 Z" fill="url(#funnelFill)" stroke="rgba(255,255,255,.18)" stroke-width="1" />
+          <path d="M188 157 C238 184 286 198 340 198 C394 198 442 184 492 157 L353 456 Q340 478 327 456 Z" fill="url(#insideGlow)" clip-path="url(#funnelClip)" />
+          <g id="funnelPoints" clip-path="url(#funnelClip)" filter="url(#softGlow)" aria-hidden="true"></g>
+          <g id="birthstoneCyclone" clip-path="url(#funnelClip)" aria-hidden="true"></g>
+          <path class="funnel-edge" d="M188 157 C238 184 286 198 340 198 C394 198 442 184 492 157" />
+          <path class="funnel-edge" d="M188 157 L327 456 Q340 478 353 456 L492 157" opacity=".56" />
+          <path class="glass-shine" d="M174 169 V490 Q174 524 196 536" />
+          <path class="glass-shine" d="M506 170 V492" opacity=".28" />
+          <ellipse cx="340" cy="526" rx="171" ry="31" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.42)" stroke-width="2" />
+          <ellipse cx="340" cy="526" rx="144" ry="19" fill="rgba(5,5,9,.36)" stroke="rgba(255,255,255,.16)" />
+          <text x="340" y="614" text-anchor="middle" fill="rgba(244,239,230,.56)" font-family="ui-monospace,monospace" font-size="11" letter-spacing="3">12 BIRTHSTONES · 374 OUTER POINTS</text>
+        </svg>
+      </div>
+      <aside class="copy">
+        <p class="eyebrow">INNER CYCLONE · OUTER CAN</p>
+        <h2>Two layers, one vessel</h2>
+        <p>The central cyclone is formed by the twelve birthstones’ canonical colors. The surrounding glass can carries the complete 374-point spectrum as a white-to-obsidian funnel.</p>
+        <div class="specs">
+          <div class="spec"><strong>Inner cyclone</strong><span>Twelve actual month-stone swatches, each rendered from the production birthstone reference data</span></div>
+          <div class="spec"><strong>Outer glass can</strong><span>374 spectrum points taper from luminous white through graphite to obsidian</span></div>
+          <div class="spec"><strong>Relationship</strong><span>The layers are shown together; this illustration does not change the birthdate or color calculations</span></div>
+        </div>
+        <div class="stone-legend" id="stoneLegend" aria-label="Twelve canonical birthstone colors"></div>
+        <a class="return" href="/aura-spectrum-cyclone.html">Return to the Emotion Cyclone →</a>
+      </aside>
+    </section>
+    <p class="note">Artistic visualization for reflection only. The 12 birthstone colors form the center; the 374-point spectrum surrounds it in the outer glass can.</p>
+  </main>
+  <script>
+    (() => {
+      const stones = [
+        ['Garnet', '#7B1E3A'], ['Amethyst', '#9966CC'], ['Aquamarine', '#7FCEDB'], ['Diamond', '#EAF5FF'],
+        ['Emerald', '#00835E'], ['Pearl', '#F6F0E5'], ['Ruby', '#C2183A'], ['Peridot', '#A5C639'],
+        ['Sapphire', '#0F52BA'], ['Opal', '#C9D8D6'], ['Topaz', '#E3A341'], ['Turquoise', '#40B5AD'],
+      ]
+      const funnel = document.getElementById('funnelPoints')
+      const cyclone = document.getElementById('birthstoneCyclone')
+      const legend = document.getElementById('stoneLegend')
+      const ns = 'http://www.w3.org/2000/svg'
+      if (funnel) {
+        const fragment = document.createDocumentFragment()
+        const centerX = 340
+        const topY = 171
+        const height = 274
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5))
+        for (let index = 0; index < 374; index += 1) {
+          const t = index / 373
+          const angle = index * goldenAngle
+          const radius = 144 * Math.pow(1 - t, 0.94)
+          const circle = document.createElementNS(ns, 'circle')
+          circle.setAttribute('cx', (centerX + Math.cos(angle) * radius).toFixed(2))
+          circle.setAttribute('cy', (topY + t * height).toFixed(2))
+          circle.setAttribute('r', (1.15 + (1 - t) * 1.2).toFixed(2))
+          circle.setAttribute('fill', 'url(#pointColor)')
+          circle.setAttribute('stroke', t > 0.72 ? 'rgba(255,255,255,.42)' : 'rgba(255,255,255,.66)')
+          circle.setAttribute('stroke-width', '.55')
+          circle.setAttribute('opacity', (0.5 + 0.46 * (1 - t)).toFixed(2))
+          fragment.appendChild(circle)
+        }
+        funnel.appendChild(fragment)
+      }
+      if (cyclone) {
+        const centerX = 340
+        const startY = 240
+        const height = 183
+        const streamCount = 12
+        for (let stream = 0; stream < streamCount; stream += 1) {
+          const [name, color] = stones[stream]
+          let d = ''
+          for (let step = 0; step <= 54; step += 1) {
+            const t = step / 54
+            const angle = stream * (Math.PI * 2 / streamCount) + t * Math.PI * 2.35
+            const radius = 48 * (1 - t) + 5
+            const x = centerX + Math.cos(angle) * radius
+            const y = startY + t * height
+            d += `${step === 0 ? 'M' : 'L'}${x.toFixed(2)} ${y.toFixed(2)} `
+          }
+          const path = document.createElementNS(ns, 'path')
+          path.setAttribute('d', d.trim())
+          path.setAttribute('fill', 'none')
+          path.setAttribute('stroke', color)
+          path.setAttribute('stroke-width', '3.2')
+          path.setAttribute('stroke-linecap', 'round')
+          path.setAttribute('stroke-linejoin', 'round')
+          path.setAttribute('opacity', '.9')
+          path.setAttribute('filter', 'url(#softGlow)')
+          path.setAttribute('data-birthstone', name)
+          cyclone.appendChild(path)
+        }
+        const core = document.createElementNS(ns, 'ellipse')
+        core.setAttribute('cx', '340')
+        core.setAttribute('cy', '334')
+        core.setAttribute('rx', '36')
+        core.setAttribute('ry', '105')
+        core.setAttribute('fill', 'url(#cycloneGlow)')
+        cyclone.appendChild(core)
+        const sparks = document.createDocumentFragment()
+        stones.forEach(([name, color], index) => {
+          const t = (index + 0.5) / streamCount
+          const angle = index * (Math.PI * 2 / streamCount) + Math.PI * 2.35 * t
+          const radius = 48 * (1 - t) + 5
+          const circle = document.createElementNS(ns, 'circle')
+          circle.setAttribute('cx', (340 + Math.cos(angle) * radius).toFixed(2))
+          circle.setAttribute('cy', (240 + t * 183).toFixed(2))
+          circle.setAttribute('r', '4.2')
+          circle.setAttribute('fill', color)
+          circle.setAttribute('stroke', 'rgba(255,255,255,.82)')
+          circle.setAttribute('stroke-width', '1')
+          circle.setAttribute('data-birthstone', name)
+          sparks.appendChild(circle)
+        })
+        cyclone.appendChild(sparks)
+      }
+      if (legend) {
+        stones.forEach(([name, color]) => {
+          const item = document.createElement('span')
+          item.className = 'stone-key'
+          const swatch = document.createElement('i')
+          swatch.style.background = color
+          swatch.style.color = color
+          const label = document.createElement('span')
+          label.textContent = name
+          item.append(swatch, label)
+          legend.appendChild(item)
+        })
+      }
+    })()
+  </script>
+</body>
+</html>
